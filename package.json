@@ -1,0 +1,41 @@
+{
+  "name": "fitcoach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch server/src/index.ts",
+    "build": "tsc -p server/tsconfig.json",
+    "build:cloud": "prisma generate --schema=server/prisma/schema.cloud.prisma",
+    "start": "node server/dist/index.js",
+    "start:cloud": "prisma db push --schema=server/prisma/schema.cloud.prisma && tsx server/src/index.ts",
+    "db:generate": "prisma generate --schema=server/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=server/prisma/schema.prisma",
+    "db:push": "prisma db push --schema=server/prisma/schema.prisma",
+    "db:backfill-invites": "tsx server/scripts/backfill-invite-codes.ts",
+    "bot:check": "tsx server/scripts/check-telegram.ts",
+    "db:studio": "prisma studio --schema=server/prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@fastify/compress": "^8.0.1",
+    "@fastify/cors": "^10.0.2",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/jwt": "^9.0.4",
+    "@fastify/static": "^8.1.0",
+    "@prisma/client": "^6.8.2",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.5.0",
+    "fastify": "^5.3.3",
+    "grammy": "^1.44.0",
+    "undici": "^6.21.2",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.15.21",
+    "prisma": "^6.8.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
+

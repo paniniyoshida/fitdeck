@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Trainer {
+  id                    String             @id @default(cuid())
+  email                 String             @unique
+  passwordHash          String
+  firstName             String
+  lastName              String?
+  specialization        String?
+  hasActiveSubscription Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  groups           Group[]
+  workouts         Workout[]
+  clients          Client[]
+  telegramAccount  TelegramAccount?
+  telegramLinkCodes TelegramLinkCode[]
+
+  @@index([email])
+}
+
+model TelegramLinkCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  trainerId String
+  trainer   Trainer  @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([trainerId])
+}
+
+model TelegramAccount {
+  id         String   @id @default(cuid())
+  telegramId String   @unique
+  chatId     String
+  username   String?
+  firstName  String?
+  role       String
+  trainerId  String?  @unique
+  trainer    Trainer? @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+  clientId   String?  @unique
+  client     Client?  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@index([chatId])
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  trainerId String
+  trainer   Trainer  @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  telegramAccount TelegramAccount?
+  groupMembers    GroupMember[]
+
+  @@index([trainerId])
+}
+
+model Group {
+  id         String   @id @default(cuid())
+  name       String
+  schedule   String?
+  maxMembers Int?
+  inviteCode String   @unique
+  trainerId  String
+  trainer    Trainer  @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  workouts Workout[]
+  members  GroupMember[]
+
+  @@index([trainerId])
+  @@index([inviteCode])
+}
+
+model GroupMember {
+  id       String   @id @default(cuid())
+  groupId  String
+  clientId String
+  group    Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  client   Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  joinedAt DateTime @default(now())
+
+  @@unique([groupId, clientId])
+  @@index([clientId])
+}
+
+model Workout {
+  id        String     @id @default(cuid())
+  title     String
+  trainerId String
+  groupId   String?
+  trainer   Trainer    @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+  group     Group?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  exercises Exercise[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([trainerId])
+  @@index([groupId])
+}
+
+model Exercise {
+  id        String  @id @default(cuid())
+  name      String
+  sets      Int
+  reps      String
+  restSec   Int?
+  sortOrder Int     @default(0)
+  workoutId String
+  workout   Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+
+  @@index([workoutId])
+}

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="green" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitCoach — платформа для тренеров</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="bg-blobs"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <div class="logo__icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4.2"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="logo__text">FITCOACH</div>
+          <div class="logo__sub">платформа для тренеров</div>
+        </div>
+      </a>
+      <nav>
+        <ul class="nav">
+          <li><a href="#features">Функции</a></li>
+          <li><a href="#interface">Интерфейс</a></li>
+          <li><a href="#how">Как начать</a></li>
+          <li><a href="#pricing">Training Deck</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions" id="guestActions">
+        <a href="#register" class="btn btn--primary" id="registerNavBtn">Регистрация</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Тёмная тема">🌙</button>
+      </div>
+      <div class="header__actions hidden" id="trainerActions">
+        <span id="trainerName" class="header__phone"></span>
+        <button type="button" class="badge badge--header badge--inactive" id="deckBadge">Купить Training Deck</button>
+        <button class="btn btn--secondary" id="logoutBtn" type="button">Выйти</button>
+        <button class="theme-toggle" id="themeToggleLogged" aria-label="Тёмная тема">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero--bar">
+      <div class="container">
+        <div class="tabs">
+          <span class="tabs__btn tabs__btn--active">Тренерам</span>
+          <a href="business.html" class="tabs__btn">Фитнес клубам</a>
+        </div>
+        <div class="subtabs hidden" id="trainerSubtabs">
+          <button type="button" class="subtabs__btn subtabs__btn--active" data-view="landing">О платформе</button>
+          <button type="button" class="subtabs__btn" data-view="deck">Training Deck</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="landingView">
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="badge"><span class="badge__year">NEW</span> Группы · Тренировки · Расписание</div>
+            <h1 class="hero__title">Ведите клиентов<br>в одном <span class="hero__accent">кабинете</span></h1>
+            <p class="hero__desc">Зарегистрируйтесь как тренер и получите доступ к платному функционалу: создание групп, планирование тренировок и удобный интерфейс без лишних кликов.</p>
+            <div class="hero__actions">
+              <a href="#register" class="btn btn--primary btn--lg">Зарегистрироваться →</a>
+              <a href="#interface" class="btn btn--secondary btn--lg">Посмотреть интерфейс</a>
+            </div>
+            <p class="hero__note">Регистрация за 2 минуты · Training Deck для групп и тренировок</p>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card__label">ПОСЛЕ РЕГИСТРАЦИИ</div>
+            <h2 class="hero-card__title">Всё для работы с группами и тренировками</h2>
+            <ul class="checklist">
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Создание и управление группами клиентов
+              </li>
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Конструктор тренировок с упражнениями
+              </li>
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Расписание и быстрый доступ к занятиям
+              </li>
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Понятный интерфейс — без обучения
+              </li>
+            </ul>
+            <a href="#register" class="btn btn--primary btn--full">Начать бесплатную регистрацию</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">3<span class="stat__plus"> шага</span></div>
+          <div class="stat__label">до первой группы</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">∞</div>
+          <div class="stat__label">групп и тренировок</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">5<span class="stat__plus"> мин</span></div>
+          <div class="stat__label">на создание тренировки</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">1</div>
+          <div class="stat__label">удобный кабинет</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <p class="section__label">— ФУНКЦИОНАЛ ТРЕНЕРА</p>
+        <h2 class="section__title">Покупной доступ — Training Deck</h2>
+        <p class="section__desc">После регистрации купите Training Deck и получите полный набор для ведения клиентов онлайн и офлайн.</p>
+
+        <div class="objects-grid">
+          <div class="object-card">
+            <div class="object-card__icon">👥</div>
+            <h3 class="object-card__title">Группы</h3>
+            <p class="object-card__text">Создавайте группы, добавляйте участников, назначайте тренировки и отслеживайте прогресс</p>
+          </div>
+          <div class="object-card">
+            <div class="object-card__icon">🏋</div>
+            <h3 class="object-card__title">Тренировки</h3>
+            <p class="object-card__text">Собирайте тренировки из упражнений: подходы, повторения, отдых, заметки</p>
+          </div>
+          <div class="object-card">
+            <div class="object-card__icon">📅</div>
+            <h3 class="object-card__title">Расписание</h3>
+            <p class="object-card__text">Планируйте занятия по дням и быстро находите нужную тренировку</p>
+          </div>
+          <div class="object-card">
+            <div class="object-card__icon">⚡</div>
+            <h3 class="object-card__title">Быстрый интерфейс</h3>
+            <p class="object-card__text">Всё под рукой: создание, редактирование и запуск — в пару кликов</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interface">
+      <div class="container">
+        <p class="section__label section__label--center">ИНТЕРФЕЙС</p>
+        <h2 class="section__title section__title--center">Удобный кабинет тренера</h2>
+        <p class="section__desc section__desc--center">Простая навигация: слева — разделы, справа — формы создания групп и тренировок без перегруза.</p>
+
+        <div class="app-preview">
+          <aside class="app-preview__sidebar">
+            <div class="app-preview__logo">FitCoach</div>
+            <nav class="app-preview__nav">
+              <span class="app-preview__nav-item app-preview__nav-item--active">Группы</span>
+              <span class="app-preview__nav-item">Тренировки</span>
+              <span class="app-preview__nav-item">Расписание</span>
+              <span class="app-preview__nav-item">Клиенты</span>
+            </nav>
+          </aside>
+          <div class="app-preview__main">
+            <div class="app-preview__panels">
+              <div class="app-preview__panel">
+                <h3 class="app-preview__panel-title">Новая группа</h3>
+                <div class="app-preview__field">
+                  <span>Название</span>
+                  <div class="app-preview__input">Утренняя сила</div>
+                </div>
+                <div class="app-preview__field">
+                  <span>Участники</span>
+                  <div class="app-preview__input">12 человек</div>
+                </div>
+                <div class="app-preview__field">
+                  <span>Расписание</span>
+                  <div class="app-preview__input">Пн, Ср, Пт · 08:00</div>
+                </div>
+                <div class="app-preview__btn">Создать группу</div>
+              </div>
+              <div class="app-preview__panel">
+                <h3 class="app-preview__panel-title">Новая тренировка</h3>
+                <div class="app-preview__exercise">
+                  <span class="app-preview__exercise-num">1</span>
+                  <div>
+                    <strong>Приседания</strong>
+                    <p>4 × 12 · отдых 90 сек</p>
+                  </div>
+                </div>
+                <div class="app-preview__exercise">
+                  <span class="app-preview__exercise-num">2</span>
+                  <div>
+                    <strong>Жим лёжа</strong>
+                    <p>3 × 10 · отдых 120 сек</p>
+                  </div>
+                </div>
+                <div class="app-preview__exercise">
+                  <span class="app-preview__exercise-num">3</span>
+                  <div>
+                    <strong>Планка</strong>
+                    <p>3 × 60 сек</p>
+                  </div>
+                </div>
+                <div class="app-preview__btn">Сохранить тренировку</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <p class="section__label">— КАК НАЧАТЬ</p>
+        <h2 class="section__title">От регистрации до первой тренировки</h2>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step__num">01</div>
+            <h3 class="step__title">Регистрация</h3>
+            <p class="step__text">Создайте аккаунт тренера — укажите имя, email и пароль</p>
+          </div>
+          <div class="step">
+            <div class="step__num">02</div>
+            <h3 class="step__title">Training Deck</h3>
+            <p class="step__text">Купите Training Deck — доступ к созданию групп и тренировок</p>
+          </div>
+          <div class="step">
+            <div class="step__num">03</div>
+            <h3 class="step__title">Создайте группу</h3>
+            <p class="step__text">Добавьте участников и назначьте расписание занятий</p>
+          </div>
+          <div class="step">
+            <div class="step__num">04</div>
+            <h3 class="step__title">Ведите тренировки</h3>
+            <p class="step__text">Собирайте тренировки и проводите занятия через личный кабинет</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="register">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2 class="contact-card__title">Регистрация тренера</h2>
+            <p class="contact-card__desc">Создайте аккаунт и оставайтесь на этой странице — после регистрации появится подвкладка Training Deck для управления группами и тренировками.</p>
+            <ul class="checklist">
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Бесплатная регистрация
+              </li>
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Платный доступ Training Deck — группы и тренировки
+              </li>
+              <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Подвкладка Training Deck сразу после регистрации
+              </li>
+            </ul>
+          </div>
+          <div class="form-box">
+            <form id="registerForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">Имя</label>
+                  <input type="text" id="firstName" name="firstName" placeholder="Как к вам обращаться" required>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Фамилия</label>
+                  <input type="text" id="lastName" name="lastName" placeholder="Фамилия">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="trainer@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" placeholder="Минимум 8 символов" minlength="8" required>
+              </div>
+              <div class="form-group">
+                <label for="spec">Специализация</label>
+                <select id="spec" name="spec">
+                  <option>Силовой тренинг</option>
+                  <option>Функциональный тренинг</option>
+                  <option>Кроссфит</option>
+                  <option>Йога / растяжка</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">Зарегистрироваться</button>
+              <p class="form-disclaimer">После регистрации откроется подвкладка Training Deck — купите доступ для создания групп и тренировок</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <p class="section__label section__label--center">TRAINING DECK</p>
+        <h2 class="section__title section__title--center">Инструменты для работы с клиентами</h2>
+
+        <div class="pricing-card">
+          <div class="advantage-card">
+            <div class="advantage-card__metric">
+              <div class="advantage-card__value">Deck</div>
+              <div class="advantage-card__unit">тренер</div>
+            </div>
+            <div>
+              <h3 class="advantage-card__title">Training Deck</h3>
+              <p class="advantage-card__text">Создание групп, неограниченные тренировки, расписание и удобный интерфейс. Покупка после регистрации.</p>
+              <button type="button" class="btn btn--primary pricing-card__btn" id="buyDeckNavBtn">Купить Training Deck</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <p class="section__label section__label--center">ВОПРОСЫ</p>
+        <h2 class="section__title section__title--center">Частые вопросы тренеров</h2>
+
+        <div class="faq">
+          <div class="faq__item faq__item--open">
+            <button class="faq__question">
+              Что доступно после регистрации?
+              <span class="faq__toggle">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p>Сразу после регистрации вы остаётесь на лендинге и видите подвкладку Training Deck. Создание групп и тренировок доступно после покупки Training Deck.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question">
+              Можно ли создавать несколько групп?
+              <span class="faq__toggle">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p>Да, вы можете создавать неограниченное количество групп и назначать каждой своё расписание и тренировки.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question">
+              Насколько удобен интерфейс?
+              <span class="faq__toggle">▼</span>
+            </button>
+            <div class="faq__answer">
+              <p>Интерфейс построен вокруг ежедневных задач тренера: группы, тренировки и расписание — в одном кабинете, без лишних экранов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div id="deckView" class="hidden">
+      <section class="dash">
+        <div class="container">
+          <div id="deckPaywall" class="dash-paywall hidden">
+            <div class="coming-soon">
+              <div class="coming-soon__icon">🃏</div>
+              <h2 class="coming-soon__title">Купите Training Deck</h2>
+              <p class="coming-soon__desc">Создание групп и тренировок доступно после покупки Training Deck. Сейчас это демо-оплата в один клик.</p>
+              <button class="btn btn--primary btn--lg" id="buyDeckBtn" type="button">Купить Training Deck →</button>
+            </div>
+          </div>
+
+          <div id="deckDashboard" class="dash-layout hidden">
+            <div class="dash-telegram form-box">
+              <h2 class="dash-panel__title">Telegram-бот</h2>
+              <p class="dash-tg-desc">Управляйте группами и тренировками из Telegram. Клиенты вступают по коду группы.</p>
+              <div id="tgLinkBox"></div>
+              <button type="button" class="btn btn--secondary btn--full" id="tgLinkBtn">Получить код для Telegram</button>
+            </div>
+            <div class="dash-layout__main dash-layout">
+            <aside class="dash-sidebar app-preview__sidebar">
+              <div class="app-preview__logo">Training Deck</div>
+              <nav class="app-preview__nav">
+                <span class="app-preview__nav-item app-preview__nav-item--active">Группы</span>
+                <span class="app-preview__nav-item">Тренировки</span>
+              </nav>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-columns">
+                <div class="dash-panel form-box">
+                  <h2 class="dash-panel__title">Новая группа</h2>
+                  <form id="groupForm">
+                    <div class="form-group">
+                      <label for="groupName">Название</label>
+                      <input id="groupName" name="name" placeholder="Утренняя сила" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="groupSchedule">Расписание</label>
+                      <input id="groupSchedule" name="schedule" placeholder="Пн, Ср, Пт · 08:00">
+                    </div>
+                    <div class="form-group">
+                      <label for="groupMax">Макс. участников</label>
+                      <input id="groupMax" name="maxMembers" type="number" min="1" placeholder="12">
+                    </div>
+                    <button class="btn btn--primary btn--full" type="submit">Создать группу</button>
+                  </form>
+                  <div id="groupsList" class="dash-list"></div>
+                </div>
+                <div class="dash-panel form-box">
+                  <h2 class="dash-panel__title">Новая тренировка</h2>
+                  <form id="workoutForm">
+                    <div class="form-group">
+                      <label for="workoutTitle">Название</label>
+                      <input id="workoutTitle" name="title" placeholder="Силовая — верх" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="workoutGroup">Группа</label>
+                      <select id="workoutGroup" name="groupId"></select>
+                    </div>
+                    <div id="exercisesBox"></div>
+                    <button class="btn btn--secondary btn--full" id="addExercise" type="button">+ Упражнение</button>
+                    <button class="btn btn--primary btn--full deck-submit-btn" type="submit">Сохранить тренировку</button>
+                  </form>
+                  <div id="workoutsList" class="dash-list"></div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© 2026 FitCoach. Платформа для тренеров.</span>
+        <a href="business.html" style="color: var(--text-muted); text-decoration: none;">Фитнес клубам →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
